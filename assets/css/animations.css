@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Motion Keyframes, Reduced Motion & Progressive Reveal States
+   ========================================================================== */
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.js-anim [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.js-anim [data-split] .w,
+.js-anim [data-split] .wi {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+  .hero__img { transition: none; transform: none; }
+  .js-anim [data-reveal] { opacity: 1; transform: none; }
+  * { scroll-behavior: auto !important; }
+}
