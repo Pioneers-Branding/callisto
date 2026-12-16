@@ -1740,46 +1740,19 @@ a.topbar__item:hover { color: var(--c-gold-bright); }
 }
 
 /* ---------- About Callisto & Clinical Standards ---------- */
-.clinic-std__sticky { position: static; }
-
-.clinic-ledger {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 1.6rem;
-  border-top: 1px solid var(--c-line);
-  border-bottom: 1px solid var(--c-line);
+#clinic-title { max-width: 18ch; }
+.clinic-visual {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
-.clinic-ledger__item {
-  padding: 0.85rem 0.9rem 0.85rem 0;
-  border-bottom: 1px solid var(--c-line);
-}
-.clinic-ledger__item:nth-child(even) {
-  padding-left: 1rem;
-  padding-right: 0;
-  border-left: 1px solid var(--c-line);
-}
-.clinic-ledger__item:nth-last-child(-n+2) { border-bottom: 0; }
-.clinic-ledger__item strong {
-  display: block;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--c-forest-deep);
-  margin-bottom: 2px;
-}
-.clinic-ledger__item span {
-  display: block;
-  font-size: 0.78rem;
-  color: var(--c-ink-soft);
-  line-height: 1.35;
-}
-
 .clinic-venue {
-  margin-top: 1.35rem;
   position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
   border: 1px solid var(--c-line);
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
   background: var(--c-forest-deep);
 }
 .clinic-venue__img {
@@ -1791,176 +1764,78 @@ a.topbar__item:hover { color: var(--c-gold-bright); }
 .clinic-venue__caption {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 2rem 1rem 0.85rem;
-  background: linear-gradient(180deg, rgba(16, 22, 20, 0) 0%, rgba(16, 22, 20, 0.92) 70%);
-  color: rgba(247, 244, 239, 0.86);
+  padding: 2rem 1.15rem 0.85rem;
+  background: linear-gradient(180deg, rgba(16, 22, 20, 0) 0%, rgba(16, 22, 20, 0.9) 75%);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem 0.75rem;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
 }
 .clinic-venue__tag {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   font-weight: 600;
   color: var(--c-gold-bright);
   letter-spacing: 0.04em;
 }
 
 .std-grid {
+  height: 100%;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.15rem;
 }
 .std-card {
-  position: relative;
-  overflow: hidden;
-  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.6rem;
   border-radius: var(--r-lg);
   background: #fff;
   border: 1px solid var(--c-line);
-  box-shadow: 0 12px 34px -26px rgba(16, 22, 20, 0.22);
+  box-shadow: 0 10px 28px -22px rgba(16, 22, 20, 0.18);
   transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast), box-shadow var(--t-fast);
 }
 .std-card:hover {
   transform: translateY(-3px);
   border-color: rgba(182, 155, 117, 0.6);
-  box-shadow: 0 24px 48px -26px rgba(16, 22, 20, 0.24);
-}
-.std-card__top {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
+  box-shadow: 0 22px 44px -24px rgba(16, 22, 20, 0.22);
 }
 .std-card__ico {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--c-forest-deep);
-  color: var(--c-gold-bright);
+  background: var(--c-ivory-deep);
+  color: var(--c-gold-text);
   display: grid;
   place-items: center;
 }
-.std-card__no {
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--c-gold-text);
-  font-variant-numeric: tabular-nums;
-}
 .std-card h3 {
-  position: relative;
-  z-index: 1;
   font-family: var(--f-serif);
-  font-size: 1.24rem;
+  font-size: 1.22rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 .std-card p {
-  position: relative;
-  z-index: 1;
   font-size: 0.89rem;
   color: var(--c-ink-soft);
-  line-height: 1.6;
-  margin-bottom: 1rem;
+  line-height: 1.55;
+  margin: 0;
 }
-.std-card__list {
-  position: relative;
-  z-index: 1;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--c-line);
-  display: grid;
-  gap: 0.4rem;
-}
-.std-card__list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--c-ink);
-}
-.std-card__list .ico {
-  flex-shrink: 0;
-  color: var(--c-gold-text);
-}
-
-/* Featured Dark Anchor Card (01) */
-.std-card--lead {
+.std-card--dark {
   background: var(--c-forest-deep);
-  border-color: rgba(205, 174, 122, 0.32);
+  border-color: rgba(205, 174, 122, 0.35);
   color: var(--c-ivory);
-  padding: clamp(1.5rem, 2.8vw, 2rem);
 }
-.std-card__lead-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-.std-card__lead-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.22;
-}
-.std-card__lead-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(16, 22, 20, 0.96) 0%, rgba(16, 22, 20, 0.86) 58%, rgba(16, 22, 20, 0.55) 100%);
-}
-.std-card__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0.35rem 0.78rem;
-  border-radius: 999px;
-  background: rgba(205, 174, 122, 0.14);
-  border: 1px solid rgba(205, 174, 122, 0.34);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.std-card--dark .std-card__ico {
+  background: rgba(205, 174, 122, 0.16);
   color: var(--c-gold-bright);
 }
-.std-card--lead .std-card__no { color: rgba(247, 244, 239, 0.62); }
-.std-card--lead h3 { font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.65rem); color: var(--c-ivory); }
-.std-card--lead p { color: rgba(247, 244, 239, 0.8); max-width: 56ch; }
-.std-card--lead .std-card__list { border-top-color: rgba(247, 244, 239, 0.14); }
-.std-card--lead .std-card__list li { color: rgba(247, 244, 239, 0.92); }
-.std-card--lead .std-card__list .ico { color: var(--c-gold-bright); }
-.std-card__list--2col {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.6rem 1.25rem;
-}
-
-/* Sandstone Privacy & Ethics Band (04) */
-.std-card--wide {
-  background: var(--c-ivory-deep);
-  border-color: rgba(182, 155, 117, 0.35);
-}
-.std-card--wide p { margin-bottom: 0.9rem; }
-.std-card__list--pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.std-card__list--pills li {
-  padding: 0.42rem 0.85rem;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid var(--c-line);
-  font-size: 0.79rem;
-}
+.std-card--dark h3 { color: var(--c-ivory); }
+.std-card--dark p { color: rgba(247, 244, 239, 0.78); }
 
 /* ---------- Patient Education ---------- */
 .edu {

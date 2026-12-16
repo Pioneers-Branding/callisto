@@ -31,9 +31,6 @@
   .std-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .std-card--lead, .std-card--wide {
-    grid-column: 1 / -1;
-  }
 
   .edu {
     grid-template-columns: repeat(2, minmax(0, 1fr));
