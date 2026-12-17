@@ -285,35 +285,178 @@
 
   // Links with data-interest pre-select the consultation interest dropdown
   const interestSelect = $('#f-interest');
+  const messageField = $('#f-message');
   $$('[data-interest]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      if (!interestSelect) return;
-      const val = trigger.dataset.interest;
-      const opt = Array.from(interestSelect.options).find((o) => o.value === val);
-      if (opt) {
-        interestSelect.value = val;
-        interestSelect.dispatchEvent(new Event('change', { bubbles: true }));
+      if (interestSelect) {
+        const val = trigger.dataset.interest;
+        const opt = Array.from(interestSelect.options).find((o) => o.value === val);
+        if (opt) {
+          interestSelect.value = val;
+          interestSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      if (messageField && trigger.dataset.note) {
+        const canAutofill = !messageField.value.trim() || messageField.dataset.autofilled === 'true';
+        if (canAutofill) {
+          messageField.value = trigger.dataset.note;
+          messageField.dataset.autofilled = 'true';
+        }
       }
     });
   });
 
-  /* ---------- 5b. Conditions Region Filter ---------- */
+  if (messageField) {
+    messageField.addEventListener('input', () => {
+      messageField.dataset.autofilled = 'false';
+    });
+  }
+
+  /* ---------- 5b. Conditions Region Filter & Optional Search ---------- */
   const condFilterBtns = $$('.cond-filter');
   const condCards = $$('.cond-card[data-group]');
+  const condSearch = $('#conditions-search');
+  const condSearchClear = $('#conditions-search-clear');
+  const condCountEl = $('#conditions-count');
+  const condEmptyEl = $('#conditions-empty');
+  const condResetBtn = $('#conditions-reset');
+  const condCtaCard = $('.cond-card--cta');
+  let activeCondGroup = 'all';
+
+  const applyConditionFilters = () => {
+    const query = condSearch ? condSearch.value.trim().toLowerCase() : '';
+    if (condSearchClear) condSearchClear.hidden = !query;
+
+    let visibleCount = 0;
+    condCards.forEach((card) => {
+      const matchesGroup = activeCondGroup === 'all' || card.dataset.group === activeCondGroup;
+      const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+      const matchesQuery = !query || hay.includes(query);
+      const show = matchesGroup && matchesQuery;
+      card.classList.toggle('is-hidden', !show);
+      if (show) visibleCount += 1;
+    });
+
+    if (condCtaCard) condCtaCard.classList.toggle('is-hidden', Boolean(query && visibleCount === 0));
+    if (condCountEl) {
+      condCountEl.innerHTML = `Showing <strong>${visibleCount}</strong> of <strong>${condCards.length}</strong> clinical concerns`;
+    }
+    if (condEmptyEl) condEmptyEl.hidden = visibleCount > 0;
+  };
+
   condFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const group = btn.dataset.condFilter;
+      activeCondGroup = btn.dataset.condFilter || 'all';
       condFilterBtns.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      condCards.forEach((card) => {
-        const show = group === 'all' || card.dataset.group === group;
-        card.classList.toggle('is-hidden', !show);
-      });
+      applyConditionFilters();
     });
   });
+
+  if (condSearch) {
+    condSearch.addEventListener('input', applyConditionFilters);
+  }
+  if (condSearchClear && condSearch) {
+    condSearchClear.addEventListener('click', () => {
+      condSearch.value = '';
+      applyConditionFilters();
+      condSearch.focus();
+    });
+  }
+  if (condResetBtn) {
+    condResetBtn.addEventListener('click', () => {
+      activeCondGroup = 'all';
+      if (condSearch) condSearch.value = '';
+      condFilterBtns.forEach((b) => {
+        const isAll = (b.dataset.condFilter || 'all') === 'all';
+        b.classList.toggle('is-active', isAll);
+        b.setAttribute('aria-pressed', String(isAll));
+      });
+      applyConditionFilters();
+    });
+  }
+
+  /* ---------- 5c. Subpage All Treatments Directory Filter & Search ---------- */
+  const dirRoot = $('#treatments-directory');
+  if (dirRoot) {
+    const dirBtns = $$('[data-dir-filter]', dirRoot);
+    const dirBlocks = $$('.discipline-block', dirRoot);
+    const dirCards = $$('.svc-card[data-cat]', dirRoot);
+    const dirSearch = $('#treatments-search');
+    const dirSearchClear = $('#treatments-search-clear');
+    const dirCountEl = $('#treatments-count');
+    const dirEmptyEl = $('#treatments-empty');
+    const dirResetBtn = $('#treatments-reset');
+    let activeDirCat = 'all';
+
+    const applyTreatmentFilters = () => {
+      const query = dirSearch ? dirSearch.value.trim().toLowerCase() : '';
+      if (dirSearchClear) dirSearchClear.hidden = !query;
+
+      let totalVisible = 0;
+      dirBlocks.forEach((block) => {
+        const blockCat = block.dataset.cat;
+        const matchesCat = activeDirCat === 'all' || blockCat === activeDirCat;
+        const cards = $$('.svc-card', block);
+        let blockVisible = 0;
+
+        cards.forEach((card) => {
+          const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+          const showCard = matchesCat && (!query || hay.includes(query));
+          card.classList.toggle('is-hidden', !showCard);
+          if (showCard) {
+            blockVisible += 1;
+            totalVisible += 1;
+          }
+        });
+
+        block.classList.toggle('is-hidden', blockVisible === 0);
+      });
+
+      if (dirCountEl) {
+        dirCountEl.innerHTML = `Showing <strong>${totalVisible}</strong> of <strong>${dirCards.length}</strong> treatments`;
+      }
+      if (dirEmptyEl) dirEmptyEl.hidden = totalVisible > 0;
+    };
+
+    dirBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeDirCat = btn.dataset.dirFilter || 'all';
+        dirBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        applyTreatmentFilters();
+      });
+    });
+
+    if (dirSearch) {
+      dirSearch.addEventListener('input', applyTreatmentFilters);
+    }
+    if (dirSearchClear && dirSearch) {
+      dirSearchClear.addEventListener('click', () => {
+        dirSearch.value = '';
+        applyTreatmentFilters();
+        dirSearch.focus();
+      });
+    }
+    if (dirResetBtn) {
+      dirResetBtn.addEventListener('click', () => {
+        activeDirCat = 'all';
+        if (dirSearch) dirSearch.value = '';
+        dirBtns.forEach((b) => {
+          const isAll = (b.dataset.dirFilter || 'all') === 'all';
+          b.classList.toggle('is-active', isAll);
+          b.setAttribute('aria-pressed', String(isAll));
+        });
+        applyTreatmentFilters();
+      });
+    }
+  }
 
   /* ---------- 6. Clinic Experience Carousel ---------- */
   const clinicEl = $('.clinic-swiper');
@@ -490,7 +633,7 @@
     articleModal.addEventListener('close', () => setScrollLock(false));
   }
 
-  /* ---------- 9. FAQ Accordion ---------- */
+  /* ---------- 9. FAQ Accordion & Optional Category Filter ---------- */
   $$('.faq__q').forEach((btn) => {
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq__item');
@@ -498,6 +641,23 @@
       const isOpen = item.classList.contains('is-open');
       item.classList.toggle('is-open', !isOpen);
       btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  const faqFilterBtns = $$('.faq-filter');
+  const faqItems = $$('.faq__item[data-faq-cat]');
+  faqFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.faqFilter || 'all';
+      faqFilterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      faqItems.forEach((item) => {
+        const show = cat === 'all' || item.dataset.faqCat === cat;
+        item.classList.toggle('is-hidden', !show);
+      });
     });
   });
 
