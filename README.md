@@ -4,7 +4,7 @@ Static luxury editorial homepage for **Dr. Manish Jain** (*MBBS, MS, MCh Plastic
 
 ## Design & Architecture
 
-Blends the warm ivory, deep forest (`#17201D` / `#25312D`), and bronze gold editorial aesthetic of `E:\callisto\new` with the conversion-focused structure of `E:\dr-johar` (Krtam Seal):
+Blends the Midnight Navy (`#14243A`, primary), Champagne (`#E6D5B8`, secondary), Slate Blue (`#354A60`) and Soft Ivory (`#F7F5F0`) editorial aesthetic of `E:\callisto\new` with the conversion-focused structure of `E:\dr-johar` (Krtam Seal):
 
 - **Top Utility Bar + Sticky Glassmorphic Header** with keyboard-accessible Procedures Mega Menu and Mobile Drawer, styled with self-hosted **Inter** typography.
 - **Editorial Hero Slider + Credibility Stats Strip** featuring verified qualifications (`MCh, KGMU`, `6 Disciplines`, `RMC 24874`, direct desk phone).
