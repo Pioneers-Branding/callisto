@@ -50,7 +50,11 @@
     gsap.ticker.lagSmoothing(0);
   }
 
-  const getHeaderHeight = () => parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 78;
+  const getHeaderHeight = () => {
+    const base = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 78;
+    const tocBar = document.querySelector('.proc-toc-bar');
+    return base + (tocBar ? tocBar.offsetHeight : 0);
+  };
   bindSmoothAnchors((target) => {
     if (lenis) {
       lenis.scrollTo(target, { offset: target === 0 ? 0 : -getHeaderHeight() + 2, duration: 1.1 });

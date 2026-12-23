@@ -13,6 +13,10 @@ Blends the Midnight Navy (`#14243A`, primary), Champagne (`#E6D5B8`, secondary),
 - **Tabbed Procedures Directory** (`Surgical` | `Non-Surgical` | `Hair & Reconstructive`) where clicking any procedure row pre-selects the consultation form interest.
 - **4-Step Patient Care Journey**, **Clinic Experience Carousel**, **Filterable Gallery + Accessible Lightbox**, **Patient Education Guides (`<dialog>`)**, **Sticky FAQ + WhatsApp Card**, and **Embedded Durgapura Map + Consultation Form**.
 
+## Procedure Pages
+
+- **Facelift**: `face/facelift.html` (canonical `/face/facelift`). Detailed patient guide covering candidacy, techniques, surgery day, incisions, recovery timeline, risks, preparation, alternatives, cost factors and FAQs, with `MedicalProcedure`, `FAQPage` and `BreadcrumbList` schema. Asset and page links use `../` relative paths. Use it as the template for other `/face/*` procedure pages.
+
 ## Run Locally
 
 ```powershell
