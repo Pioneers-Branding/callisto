@@ -3900,3 +3900,353 @@ dialog.lightbox {
   }
 }
 html:has(.proc-toc-bar) { scroll-padding-top: calc(var(--header-h) + 72px); }
+
+/* ==========================================================================
+   Footer refresh (applies to every page; markup unchanged)
+   ========================================================================== */
+.site-footer {
+  padding-top: clamp(56px, 6vw, 84px);
+  background:
+    radial-gradient(60% 45% at 85% 0%, rgba(230, 213, 184, 0.09) 0%, rgba(230, 213, 184, 0) 70%),
+    radial-gradient(50% 40% at 0% 100%, rgba(53, 74, 96, 0.45) 0%, rgba(53, 74, 96, 0) 70%),
+    linear-gradient(180deg, #0D1828 0%, #14243A 100%);
+  border-top: 0;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(230, 213, 184, 0.55), transparent);
+}
+
+/* Consultation band: rounded, glowing panel with a champagne accent */
+.foot-cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(1.75rem, 3.6vw, 2.75rem) clamp(1.5rem, 3.6vw, 3rem);
+  background:
+    radial-gradient(80% 140% at 100% 50%, rgba(230, 213, 184, 0.16) 0%, rgba(230, 213, 184, 0) 60%),
+    linear-gradient(120deg, #1B2F48 0%, #14243A 55%, #101E31 100%);
+  border: 1px solid rgba(230, 213, 184, 0.2);
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(247, 245, 240, 0.06);
+}
+.foot-cta::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--c-gold-bright);
+}
+.foot-cta__title { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); margin-bottom: 0.6rem; }
+.foot-cta__sub { font-size: 0.95rem; line-height: 1.65; }
+.foot-cta__actions { gap: 0.75rem 0.9rem; }
+
+/* Main grid: divider moved to the disclaimer so it matches the content width */
+.foot-main { border-bottom: 0; padding-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+.site-footer__disclaimer {
+  border-top: 1px solid rgba(247, 245, 240, 0.1);
+  padding-block: 1.5rem;
+  max-width: none;
+}
+.site-footer__intro { color: rgba(247, 245, 240, 0.68); }
+
+/* Column titles get a short champagne rule */
+.foot-nav-col .foot-title,
+.foot-clinic-card .foot-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.foot-nav-col .foot-title::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.foot-nav-col .foot-title { margin-bottom: 1.2rem; }
+
+/* Links slide slightly and gain a dot on hover */
+.foot-links li { margin-bottom: 0.6rem; }
+.foot-links a {
+  position: relative;
+  display: inline-block;
+  color: rgba(247, 245, 240, 0.74);
+  transition: color var(--t-fast), transform var(--t-fast);
+}
+.foot-links a::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--c-gold-bright);
+  opacity: 0;
+  transform: translateY(-50%) scale(0.4);
+  transition: opacity var(--t-fast), transform var(--t-fast);
+}
+.foot-links a:hover,
+.foot-links a:focus-visible { color: var(--c-ivory); transform: translateX(4px); }
+.foot-links a:hover::before,
+.foot-links a:focus-visible::before { opacity: 1; transform: translateY(-50%) scale(1); }
+
+.foot-discreet-box {
+  margin-top: 1.5rem;
+  background: rgba(230, 213, 184, 0.05);
+  border-color: rgba(230, 213, 184, 0.16);
+}
+
+/* Clinic card: softer glass panel */
+.foot-clinic-card {
+  border-radius: 24px;
+  padding: 1.6rem 1.65rem;
+  background: linear-gradient(160deg, rgba(247, 245, 240, 0.06) 0%, rgba(247, 245, 240, 0.02) 100%);
+  border: 1px solid rgba(230, 213, 184, 0.16);
+  border-top: 1px solid rgba(230, 213, 184, 0.16);
+  box-shadow: inset 0 1px 0 rgba(247, 245, 240, 0.06);
+}
+.foot-contact-row { font-size: 0.95rem; }
+.foot-address__street .ico,
+.foot-contact-row .ico {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  margin-top: 0;
+  border-radius: 50%;
+  background: rgba(230, 213, 184, 0.1);
+}
+.foot-address__street { align-items: center; }
+.foot-address__contacts { gap: 0.6rem; }
+
+.foot-social a,
+.foot-area-tags a { transition: color var(--t-fast), border-color var(--t-fast), background var(--t-fast); }
+
+/* Bottom bar */
+.site-footer__bottom {
+  border-top: 1px solid rgba(247, 245, 240, 0.1);
+  font-size: 0.8rem;
+  color: rgba(247, 245, 240, 0.56);
+}
+.foot-policy-btn { color: rgba(247, 245, 240, 0.7); }
+
+@media (max-width: 991.98px) {
+  .foot-cta__actions { width: 100%; }
+}
+@media (max-width: 575.98px) {
+  .foot-cta { border-radius: 22px; }
+  .foot-cta::before { top: 1.75rem; bottom: auto; height: 3rem; }
+  .foot-cta__actions .btn-c { flex: 1 1 auto; justify-content: center; }
+  .site-footer__bottom { flex-direction: column; align-items: flex-start; }
+}
+
+/* ==========================================================================
+   Mobile menu refresh (applies to every page; markup unchanged)
+   ========================================================================== */
+.mobile-menu {
+  padding: calc(var(--header-h) + 60px) var(--gutter) calc(24px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(70% 40% at 100% 0%, rgba(230, 213, 184, 0.12) 0%, rgba(230, 213, 184, 0) 70%),
+    radial-gradient(60% 40% at 0% 100%, rgba(53, 74, 96, 0.6) 0%, rgba(53, 74, 96, 0) 70%),
+    linear-gradient(180deg, #14243A 0%, #0D1828 100%);
+}
+.mobile-menu__nav ul { gap: 0; }
+.mobile-menu__nav li { border-bottom: 1px solid rgba(247, 245, 240, 0.1); }
+
+.mobile-menu__link {
+  padding: 17px 0;
+  font-family: var(--f-sans);
+  font-size: 1.28rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--c-ivory);
+  border-bottom: 0;
+  text-align: left;
+  transition: color var(--t-fast);
+}
+a.mobile-menu__link::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 12px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.45;
+  transition: opacity var(--t-fast), transform var(--t-fast);
+}
+.mobile-menu__link:hover,
+.mobile-menu__link:focus-visible,
+.mobile-menu__link[aria-expanded="true"] { color: var(--c-gold-bright); }
+a.mobile-menu__link:hover::after { opacity: 1; transform: translateX(3px) rotate(45deg); }
+
+/* Chevron sits in a small circle and turns when the group is open */
+.mobile-menu__link .ico {
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 245, 240, 0.18);
+  color: rgba(247, 245, 240, 0.8);
+  transition: transform var(--t-fast) var(--ease-out), background var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.mobile-menu__link[aria-expanded="true"] .ico {
+  transform: rotate(180deg);
+  background: var(--c-gold-bright);
+  border-color: var(--c-gold-bright);
+  color: var(--c-forest-deep);
+}
+
+/* Sub-links: indented list with a champagne guide line */
+.mobile-menu .collapse-grid.is-open { padding-block: 0 16px; }
+.mobile-menu .collapse-grid > div {
+  margin-left: 2px;
+  border-left: 1px solid rgba(230, 213, 184, 0.28);
+}
+.mobile-menu .collapse-grid a {
+  position: relative;
+  padding: 9px 0 9px 18px;
+  font-size: 0.98rem;
+  color: rgba(247, 245, 240, 0.72);
+  transition: color var(--t-fast), padding var(--t-fast);
+}
+.mobile-menu .collapse-grid a::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  width: 1px;
+  height: 0;
+  background: var(--c-gold-bright);
+  transform: translateY(-50%);
+  transition: height var(--t-fast);
+}
+.mobile-menu .collapse-grid a:hover,
+.mobile-menu .collapse-grid a:focus-visible { color: var(--c-ivory); padding-left: 22px; }
+.mobile-menu .collapse-grid a:hover::before,
+.mobile-menu .collapse-grid a:focus-visible::before { height: 60%; }
+
+/* Items ease in one after another when the menu opens */
+.mobile-menu__nav li,
+.mobile-menu__foot {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+.mobile-menu.is-open .mobile-menu__nav li,
+.mobile-menu.is-open .mobile-menu__foot { opacity: 1; transform: none; }
+.mobile-menu.is-open .mobile-menu__nav li:nth-child(1) { transition-delay: 0.05s; }
+.mobile-menu.is-open .mobile-menu__nav li:nth-child(2) { transition-delay: 0.09s; }
+.mobile-menu.is-open .mobile-menu__nav li:nth-child(3) { transition-delay: 0.13s; }
+.mobile-menu.is-open .mobile-menu__nav li:nth-child(4) { transition-delay: 0.17s; }
+.mobile-menu.is-open .mobile-menu__nav li:nth-child(5) { transition-delay: 0.21s; }
+.mobile-menu.is-open .mobile-menu__nav li:nth-child(6) { transition-delay: 0.25s; }
+.mobile-menu.is-open .mobile-menu__foot { transition-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu__nav li, .mobile-menu__foot { opacity: 1; transform: none; transition: none; }
+}
+
+/* Footer of the menu: a small contact card */
+.mobile-menu__foot {
+  margin-top: 1.75rem;
+  padding: 1.15rem;
+  border-radius: 20px;
+  background: rgba(247, 245, 240, 0.05);
+  border: 1px solid rgba(230, 213, 184, 0.18);
+  display: grid;
+  gap: 0.85rem;
+  justify-content: stretch;
+  align-items: stretch;
+}
+.mobile-menu__foot::before {
+  content: "Private consultation · Durgapura, Jaipur";
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 245, 240, 0.6);
+}
+.mobile-menu__foot .btn-c { display: flex; width: 100%; justify-content: center; }
+.mobile-menu__tel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 245, 240, 0.2);
+  font-size: 0.98rem;
+  color: var(--c-ivory);
+  transition: border-color var(--t-fast), color var(--t-fast);
+}
+.mobile-menu__tel::before {
+  content: "Call";
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold-bright);
+}
+.mobile-menu__tel:hover { border-color: var(--c-gold-bright); color: var(--c-gold-bright); }
+
+/* ==========================================================================
+   Mobile header refresh: brand never pushes the menu button off-screen
+   ========================================================================== */
+.site-header__inner > .brand { min-width: 0; flex: 1 1 auto; }
+.brand__text { min-width: 0; }
+.brand__name,
+.brand__sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.site-header__actions { flex: none; }
+
+/* Menu button: solid navy circle, offset lines, turns champagne when open */
+.burger {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  gap: 5px;
+  align-items: center;
+  border: 0;
+  background: var(--c-forest-deep);
+  box-shadow: 0 10px 22px -14px rgba(13, 24, 40, 0.7);
+  transition: background var(--t-fast), transform var(--t-fast);
+}
+.burger span {
+  width: 18px;
+  height: 1.6px;
+  border-radius: 2px;
+  background: var(--c-ivory);
+  transition: transform var(--t-fast) var(--ease-out), width var(--t-fast) var(--ease-out), background var(--t-fast);
+}
+.burger span:last-child { width: 12px; transform: translateX(3px); }
+.burger:hover span:last-child { width: 18px; transform: none; }
+.burger:active { transform: scale(0.95); }
+.burger[aria-expanded="true"] { background: var(--c-gold-bright); }
+.burger[aria-expanded="true"] span { background: var(--c-forest-deep); }
+.burger[aria-expanded="true"] span:first-child { transform: translateY(3.3px) rotate(45deg); }
+.burger[aria-expanded="true"] span:last-child { width: 18px; transform: translateY(-3.3px) rotate(-45deg); }
+
+@media (max-width: 991.98px) {
+  .site-header { border-bottom-color: rgba(196, 172, 132, 0.3); }
+  .brand { gap: 11px; }
+  .brand__mark {
+    width: 42px;
+    height: 42px;
+    box-shadow: 0 0 0 3px var(--c-ivory), 0 0 0 4px rgba(196, 172, 132, 0.45);
+  }
+  .brand__name { font-size: 1.2rem; line-height: 1.1; }
+  .brand__sub { margin-top: 3px; font-size: 0.6rem; letter-spacing: 0.12em; }
+}
+@media (max-width: 399.98px) {
+  .brand { gap: 9px; }
+  .brand__mark { width: 36px; height: 36px; }
+  .brand__name { font-size: 1.08rem; }
+  .brand__sub { font-size: 0.54rem; letter-spacing: 0.08em; }
+  .burger { width: 42px; height: 42px; }
+}
