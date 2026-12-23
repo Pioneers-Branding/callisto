@@ -17,6 +17,10 @@ Blends the Midnight Navy (`#14243A`, primary), Champagne (`#E6D5B8`, secondary),
 
 - **Facelift**: `face/facelift.html` (canonical `/face/facelift`). Detailed patient guide covering candidacy, techniques, surgery day, incisions, recovery timeline, risks, preparation, alternatives, cost factors and FAQs, with `MedicalProcedure`, `FAQPage` and `BreadcrumbList` schema. Asset and page links use `../` relative paths. Use it as the template for other `/face/*` procedure pages.
 
+## Condition Pages
+
+- **Hair Loss**: `conditions/hair-loss.html` (canonical `/conditions/hair-loss`). Problem-first guide covering types and causes, signs and staging (Norwood / Ludwig), diagnosis steps, medical and surgical treatment options (FUE, FUT, combined) and FAQs, with `MedicalCondition`, `FAQPage` and `BreadcrumbList` schema. Uses `../` relative paths and the sticky "On this page" bar. Use it as the template for other `/conditions/*` pages.
+
 ## Run Locally
 
 ```powershell
