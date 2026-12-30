@@ -71,6 +71,16 @@ Blends the Midnight Navy (`#14243A`, primary), Champagne (`#E6D5B8`, secondary),
 ## Condition Pages
 
 - **Hair Loss**: `conditions/hair-loss.html` (canonical `/conditions/hair-loss`). Problem-first guide covering types and causes, signs and staging (Norwood / Ludwig), diagnosis steps, medical and surgical treatment options (FUE, FUT, combined) and FAQs, with `MedicalCondition`, `FAQPage` and `BreadcrumbList` schema. Uses `../` relative paths and the sticky "On this page" bar. Use it as the template for other `/conditions/*` pages.
+- **Male Breast Enlargement**: `conditions/male-breast-enlargement.html` (canonical `/conditions/male-breast-enlargement`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
+- **Droopy Eyelids**: `conditions/droopy-eyelids.html` (canonical `/conditions/droopy-eyelids`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
+- **Loose Belly Skin**: `conditions/loose-belly-skin.html` (canonical `/conditions/loose-belly-skin`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
+- **Stubborn Fat**: `conditions/stubborn-fat.html` (canonical `/conditions/stubborn-fat`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
+- **Sagging Breasts**: `conditions/sagging-breasts.html` (canonical `/conditions/sagging-breasts`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
+- **Heavy Breasts**: `conditions/heavy-breasts.html` (canonical `/conditions/heavy-breasts`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
+- **Scars & Keloids**: `conditions/scars-keloids.html` (canonical `/conditions/scars-keloids`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
+- **Facial Ageing**: `conditions/facial-ageing.html` (canonical `/conditions/facial-ageing`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
+- **Nose Problems**: `conditions/nose-problems.html` (canonical `/conditions/nose-problems`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
+- **Burn Scars**: `conditions/burn-scars.html` (canonical `/conditions/burn-scars`). Problem-first guide covering types and causes, warning signs, diagnosis steps, matched treatment options and FAQs.
 
 ## Run Locally
 
