@@ -267,10 +267,26 @@ em { font-style: italic; }
   gap: 1.5rem 2.5rem;
   margin-bottom: clamp(2.2rem, 3.5vw, 3.5rem);
 }
+.section-head > :first-child {
+  flex: 1 1 22rem;
+  min-width: 0;
+  max-width: 46rem;
+}
 .section-head__aside {
+  flex: 0 1 42ch;
   max-width: 42ch;
   color: var(--c-ink-soft);
   font-size: 0.96rem;
+}
+@media (max-width: 767.98px) {
+  .section-head > :first-child {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .section-head__aside {
+    flex-basis: 100%;
+    max-width: none;
+  }
 }
 
 /* Inline text links inside editorial copy (procedure pages) */
