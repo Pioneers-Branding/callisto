@@ -597,6 +597,7 @@
         <p>You can begin with a structured initial phone or virtual discussion to clarify general suitability, expected stay duration in Jaipur, and recovery check-ins before booking travel.</p>
         <h4>In-person assessment before surgery</h4>
         <p>An in-person clinical examination and pre-operative evaluation remain mandatory prior to confirming any surgical procedure, alongside guidance on local accommodation and safe post-operative travel timelines.</p>
+        <p><a href="patients-from-outside-jaipur.html">Read the full guide for outstation patients</a></p>
       `,
     },
   };

@@ -68,6 +68,22 @@ Blends the Midnight Navy (`#14243A`, primary), Champagne (`#E6D5B8`, secondary),
 - **Trauma Surgery**: `reconstructive/trauma.html` (canonical `/reconstructive/trauma`). Detailed patient guide covering facial fractures, layered wound repair, emergency and animal-bite guidance, nasal fracture timing, scar follow-up and FAQs.
 - **Wounds and Skin Grafts**: `reconstructive/wounds-skin-grafts.html` (canonical `/reconstructive/wounds-skin-grafts`). Detailed patient guide covering chronic and diabetic wound causes, wound-bed preparation, split vs full-thickness grafts, flap cover, donor site care and FAQs.
 
+### Hair Restoration (`/hair/*`)
+
+- **Hair Transplant**: `hair/hair-transplant.html` (canonical `/hair/hair-transplant`). Detailed patient guide covering suitability, donor limits, FUE vs FUT, hairline design, shedding and 12–18 month growth timeline and FAQs.
+- **FUE Hair Transplant**: `hair/fue.html` (canonical `/hair/fue`). Detailed patient guide covering individual extraction, donor mapping and overharvesting limits, dot scars, recovery, FUE vs FUT and FAQs.
+- **FUT Hair Transplant**: `hair/fut.html` (canonical `/hair/fut`). Detailed patient guide covering strip method, linear scar and hairstyle fit, graft dissection, donor wound care, FUT vs FUE and FAQs.
+- **Combined FUE and FUT**: `hair/fue-fut-combined.html` (canonical `/hair/fue-fut-combined`). Detailed patient guide covering advanced hair loss coverage, dual donor harvesting, staging, lifetime graft budget, two scar types and FAQs.
+
+### Intimate Care (`/intimate/*`)
+
+- **Vaginal Rejuvenation**: `intimate/vaginal-rejuvenation.html` (canonical `/intimate/vaginal-rejuvenation`). Detailed patient guide covering confidential assessment, pelvic floor and medical care first, vaginoplasty, perineoplasty and labiaplasty, energy-device cautions and FAQs.
+- **Penile Surgery**: `intimate/penile-surgery.html` (canonical `/intimate/penile-surgery`). Detailed patient guide covering confidential assessment, foreskin and scar concerns, buried penis repair, evidence and risks of enlargement, urology referral and FAQs.
+
+## Patient Guide Pages
+
+- **Patients from Outside Jaipur**: `patients-from-outside-jaipur.html` (canonical `/patients-from-outside-jaipur`). Remote discussion, in-person examination, length of stay, safe travel, follow-up and FAQs.
+
 ## Condition Pages
 
 - **Hair Loss**: `conditions/hair-loss.html` (canonical `/conditions/hair-loss`). Problem-first guide covering types and causes, signs and staging (Norwood / Ludwig), diagnosis steps, medical and surgical treatment options (FUE, FUT, combined) and FAQs, with `MedicalCondition`, `FAQPage` and `BreadcrumbList` schema. Uses `../` relative paths and the sticky "On this page" bar. Use it as the template for other `/conditions/*` pages.
